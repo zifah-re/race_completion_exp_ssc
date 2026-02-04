@@ -1,0 +1,11 @@
+.DS_Store
+
+.venv
+__pycache__
+run_dat.csv
+
+workspace*.ipynb
+sample.py
+run_dat_old.csv
+IEEESolar.pdf
+dekstop.ini
