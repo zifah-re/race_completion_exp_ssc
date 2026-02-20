@@ -12,9 +12,12 @@ def main() -> None:
     results_list = []
     current_day = 1
     total_time = 0.0
+    total_distance = 0.0
     energy_stop_gain = 0.0
 
     print("--- Starting Full Race Simulation ---")
+
+    cumulative_distance_offset = 0.0
 
     for waypoint_idx in range(13):
         # Check if we are at a standard waypoint or a day-end waypoint
@@ -30,6 +33,12 @@ def main() -> None:
         
         print(f"Running Segment {waypoint_idx + 1}/13 (Day {current_day})...")
         segment_df, segment_time = run_model_main(state.route_df)
+
+        # Adjust cumulative distance to be continuous
+        segment_df['CumulativeDistance'] += cumulative_distance_offset
+        if not segment_df.empty:
+            cumulative_distance_offset = segment_df['CumulativeDistance'].iloc[-1]
+
         results_list.append(segment_df)
         total_time += segment_time
 

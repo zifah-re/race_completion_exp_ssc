@@ -39,7 +39,7 @@ def extract_profiles(velocity_profile: np.ndarray, segment_array: np.ndarray,
     # Convert to percentage
     battery_percent = battery_levels * 100 / BatteryCapacity
 
-    dist_points = np.append([0], segment_array)
+    dist_points = np.append([0], segment_array).cumsum()
 
     return [
         dist_points,
